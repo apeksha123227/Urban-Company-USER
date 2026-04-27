@@ -117,7 +117,7 @@ class Account_Screen extends StatelessWidget {
                 print("object");
 
                 await controller.authController.logout();
-
+                //
                 Get.offAll(SignIn_Screen());
               },
             ),
