@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:urban_company/screens/Sign%20In%20Sign%20Up/Sign%20In/LoginWithEmail_Screen.dart';
 import 'package:urban_company/utils/App_colors.dart';
 import 'package:urban_company/widgets/Custom_Appbar.dart';
 import 'package:urban_company/widgets/Custom_Button.dart';
 import 'package:urban_company/widgets/Custom_Text.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+
 import 'SignIn_Controller.dart';
 
 class SignIn_Screen extends StatelessWidget {
@@ -35,13 +36,17 @@ class SignIn_Screen extends StatelessWidget {
                 children: [
                   SvgPicture.asset("assets/images/facebook.svg"),
                   SizedBox(width: 15),
-                  Custom_Text.text_Medium_16("Continue with Facebook"),
+                  InkWell(
+                    onTap: () {
+                      controller.facebookAuthController.loginWithFacebook();
+                    },
+                    child: Custom_Text.text_Medium_16("Continue with Facebook"),
+                  ),
                 ],
               ),
               SizedBox(height: 40),
-               InkWell(
-                onTap: (){
-                  print("Google login clicked");
+              InkWell(
+                onTap: () {
                   controller.authController.googleLogin();
                 },
                 child: Padding(
@@ -56,28 +61,7 @@ class SignIn_Screen extends StatelessWidget {
                   ),
                 ),
               ),
-/*
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.transparent,
-                  shadowColor: Colors.transparent,
-                  elevation: 0,
-                  padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
-                ),
-                onPressed: () {
-                  print("Google login clicked");
-                  controller.authController.googleLogin();
-                },
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SvgPicture.asset("assets/images/google.svg"),
-                    SizedBox(width: 15),
-                    Custom_Text.text_Medium_16("Continue with Google"),
-                  ],
-                ),
-              ),*/
+
               SizedBox(height: 40),
               Custom_Text.text_Regular_16("Or continue with", App_colors.black),
               SizedBox(height: 20),

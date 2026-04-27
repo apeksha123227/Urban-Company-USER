@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:urban_company/screens/DashBoard/Account/Account_Controller.dart';
 import 'package:urban_company/screens/Sign%20In%20Sign%20Up/Sign%20In/SignIn_Screen.dart';
 import 'package:urban_company/utils/App_colors.dart';
 import 'package:urban_company/widgets/Custom_Appbar.dart';
-import 'package:urban_company/widgets/Custom_Text.dart';
 
 import '../../../widgets/Custom_Row.dart';
 import 'PersonalInformation_Screen.dart';
@@ -13,7 +11,7 @@ import 'PersonalInformation_Screen.dart';
 class Account_Screen extends StatelessWidget {
   Account_Screen({super.key});
 
- // final controller = Get.put(Account_Controller());
+  // final controller = Get.put(Account_Controller());
   final controller = Get.find<Account_Controller>();
   @override
   Widget build(BuildContext context) {
@@ -49,11 +47,20 @@ class Account_Screen extends StatelessWidget {
                               backgroundColor: App_colors.redLight,
                               radius: 55,
                               backgroundImage:
-                                  (user != null && user.image != null && user.image!.isNotEmpty)
+                                  (user != null &&
+                                      user.image != null &&
+                                      user.image!.isNotEmpty)
                                   ? NetworkImage(user.image!)
                                   : null,
-                              child: (user == null || user.image == null || user.image!.isEmpty)
-                                  ? const Icon(Icons.person, size: 40,color: App_colors.orange,)
+                              child:
+                                  (user == null ||
+                                      user.image == null ||
+                                      user.image!.isEmpty)
+                                  ? const Icon(
+                                      Icons.person,
+                                      size: 40,
+                                      color: App_colors.orange,
+                                    )
                                   : null,
                             ),
 
@@ -65,7 +72,10 @@ class Account_Screen extends StatelessWidget {
                                 decoration: BoxDecoration(
                                   color: App_colors.redLight,
                                   shape: BoxShape.circle,
-                                  border: Border.all(color: Colors.white,width:3)
+                                  border: Border.all(
+                                    color: Colors.white,
+                                    width: 3,
+                                  ),
                                 ),
                                 child: Icon(
                                   Icons.edit_outlined,
@@ -105,7 +115,9 @@ class Account_Screen extends StatelessWidget {
               color: App_colors.redLight,
               onClick: () async {
                 print("object");
+
                 await controller.authController.logout();
+
                 Get.offAll(SignIn_Screen());
               },
             ),

@@ -1,17 +1,19 @@
-
 import 'package:get/get.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 import 'package:urban_company/Storage/SecureStorage.dart';
 import 'package:urban_company/screens/DashBoard/DashBoard_Screen.dart';
-import 'package:urban_company/services/GoogleAuthService.dart';
-import 'package:google_sign_in/google_sign_in.dart';
-import 'Sign In/SignIn_Screen.dart';
+import 'package:urban_company/screens/Sign%20In%20Sign%20Up/Sign%20In/FacebookAuthController.dart';
+import 'package:urban_company/screens/Sign%20In%20Sign%20Up/Sign%20In/GoogleAuthService.dart';
+import 'package:urban_company/utils/Utils.dart';
+
 import 'UserModel.dart';
 
 class AuthController extends GetxController {
   final GoogleAuthService googleAuthService = GoogleAuthService();
   final SecureStorage secureStorage = SecureStorage();
- // late GoogleSignIn _googleSignIn;
+
+  final Facbookcontroller = Get.put(FacebookAuthController());
+
+  // late GoogleSignIn _googleSignIn;
 
   Rx<UserModel?> currentUser = Rx<UserModel?>(null);
 
@@ -19,7 +21,7 @@ class AuthController extends GetxController {
   void onInit() {
     super.onInit();
 
-    checkLogin();
+    Utils.checkLogin();
   }
 
   Future<void> googleLogin() async {
@@ -38,26 +40,54 @@ class AuthController extends GetxController {
 
       //save user
       await secureStorage.saveUser(model.encode());
-      Get.snackbar("Success", "Login Successful",snackPosition: SnackPosition.BOTTOM);
+      Get.snackbar(
+        "Success",
+        "Login Successful",
+        snackPosition: SnackPosition.BOTTOM,
+      );
       Get.offAll(() => DashBoard_Screen());
     } catch (e) {
       print("Error Login failed: $e");
-      Get.snackbar("Error", "Login failed: $e");
-    }
-  }
-
-  Future<void> checkLogin() async {
-    String? data = await secureStorage.getUser();
-    if (data != null) {
-      currentUser.value = UserModel.decode(data);
-      print("User already logged in");
-    } else {
-      print("User not logged in");
+      Get.snackbar(
+        "Error",
+        "Login failed: $e",
+        snackPosition: SnackPosition.BOTTOM,
+      );
     }
   }
 
   Future<void> logout() async {
-    await googleAuthService.logout();
+    /* await googleAuthService.logout();
+    await secureStorage.clearUser();
+    currentUser.value = null;*/
+
+    // google logout
+
+    try {
+      await googleAuthService.logout();
+      await secureStorage.clearUser();
+      Get.snackbar(
+        "Success",
+        "Logout Successful",
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    } catch (e) {
+      print("Google logout error: $e");
+    }
+
+    // Facebook logout
+
+    try {
+      await Facbookcontroller.logout();
+      await secureStorage.clearUser();
+      Get.snackbar(
+        "Success",
+        "Logout Successful",
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    } catch (e) {
+      print("Facebook logout error: $e");
+    }
     await secureStorage.clearUser();
     currentUser.value = null;
   }

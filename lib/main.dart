@@ -36,7 +36,8 @@ class MyApp extends StatelessWidget {
       home:  Splash_Screen(),
      /* getPages: [
         GetPage(name: '/signin', page: () => SignIn_Screen()),
-        GetPage(name: '/dashboard', page: () => DashBoard_Screen()),
+        GetPage(name: '/daflutter clean
+flutter pub getshboard', page: () => DashBoard_Screen()),
       ],*/
     );
   }
