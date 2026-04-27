@@ -109,14 +109,15 @@ class Account_Screen extends StatelessWidget {
               onClick: () {},
             ),
             SizedBox(height: 12),
-            Custom_Row(
+            /*Custom_Row(
               image: "assets/images/logout.svg",
               text: "Logout",
               color: App_colors.redLight,
               onClick: () async {
                 print("object");
-
+                */
                 await controller.authController.logout();
+              //  Get.back();
 
                 Get.offAll(SignIn_Screen());
               },
